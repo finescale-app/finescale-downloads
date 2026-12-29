@@ -1,13 +1,13 @@
 # FineScale downloads
 
-The finished programs of [FineScale](https://finescale.ai). **The first version isn't published yet**, so the commands below don't work so far.
+The finished programs of [FineScale](https://finescale.ai). FineScale Access is in early access: anyone can install these, but to connect, your organization needs an invitation. Write to hello@finescale.ai.
 
 ## The app
 
 For macOS and Linux. It gives you the databases and servers that your team allows you to use. It needs no administrator:
 
 ```bash
-curl -fsSL https://github.com/finescale-app/finescale-downloads/releases/latest/download/install.sh | sh
+curl -fsSL https://finescale.ai/install.sh | sh
 finescale start --platform YOUR-ORGANIZATION.access.finescale.ai:8443
 ```
 
@@ -20,18 +20,18 @@ An admin installs it once for each private network, on a Linux machine that can 
 In the console, open **Agents → Add agent** for a one-time token. Then run this, and say with `--allow` what the agent may reach. FineScale can't widen that list from outside:
 
 ```bash
-curl -fsSL https://github.com/finescale-app/finescale-downloads/releases/latest/download/install-agent.sh | sudo sh -s -- --platform YOUR-ORGANIZATION.access.finescale.ai:8443 --allow orders-db.internal:5432,10.0.5.0/24:22
+curl -fsSL https://finescale.ai/install-agent.sh | sudo sh -s -- --platform YOUR-ORGANIZATION.access.finescale.ai:8443 --allow orders-db.internal:5432,10.0.5.0/24:22
 ```
 
 To update, run it without options. That ends the agent's open sessions:
 
 ```bash
-curl -fsSL https://github.com/finescale-app/finescale-downloads/releases/latest/download/install-agent.sh | sudo sh
+curl -fsSL https://finescale.ai/install-agent.sh | sudo sh
 ```
 
 ### In a container
 
-For Intel/AMD and ARM. Put the version you want in place of `VERSION`. The first command asks for the token:
+For Intel/AMD and ARM. Put the version you want in place of `VERSION`, such as `v0.1.0`. The first command asks for the token:
 
 ```bash
 docker run --rm -it -v finescale-access-agent:/data ghcr.io/finescale-app/finescale-access-agent:VERSION enroll --platform YOUR-ORGANIZATION.access.finescale.ai:8443
